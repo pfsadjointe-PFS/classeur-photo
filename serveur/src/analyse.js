@@ -37,11 +37,14 @@ export const SCHEMA = {
   },
 };
 
-export function consigne(largeur, hauteur, avecBout) {
+export function consigne(largeur, hauteur, avecBout, essenceDonnee = '') {
   return `Tu es un classeur de bois franc NHLA. Sur la première photo, il y a UNE planche de bois scié (une face). Trouve la planche et tous ses défauts visibles qui empêchent une coupe claire : nœuds, fentes, gerces, flache, pourriture, trous, moelle, taches fortes, et les nœuds du chant visibles depuis cette face.
+LA PLANCHE SEULEMENT : la planche est souvent posée sur un tapis (souvent noir ou foncé), une table, un convoyeur, le plancher ou d'autres planches. Le fond n'est JAMAIS la planche. La boîte "planche" couvre uniquement le bois de cette planche : ses bords sont les arêtes où le bois s'arrête et où le fond commence. N'inclus pas le tapis, son contour, ses motifs ni son ombre. S'il y a plusieurs planches, prends la plus grande et la plus centrée. Les défauts sont toujours À L'INTÉRIEUR de la boîte "planche" : ne marque jamais une tache, un trou ou une marque du fond.
 COORDONNÉES : la première photo fait ${largeur} × ${hauteur} pixels. Donne chaque boîte en pixels de cette photo (x0,y0 = coin en haut à gauche ; x1,y1 = coin en bas à droite ; x vers la droite, y vers le bas). Encadre chaque défaut serré. La boîte "planche" suit la planche au plus près.
 MESURES : trouve une référence d'échelle dans la photo. D'abord un ruban à mesurer ou une règle (lis les graduations). Sinon une feuille de papier lettre 8½ × 11 po posée sur ou à côté de la planche. Sinon un objet de taille connue (bloc de béton 16 po, tuile de plancher 12 po). Avec cette échelle, mesure la largeur de la planche en pouces (au 1/4 po près) et la longueur en pieds (arrondie au pied entier inférieur, règle NHLA). Si aucune échelle n'est visible, donne ta meilleure estimation et mets echelle = "aucune".
-ESSENCE : choisis parmi ${ESSENCES.join(', ')}. (Plaine = soft maple ; Merisier = yellow birch.) Regarde le grain, les pores, les rayons, la couleur du cœur et de l'aubier. Si ce n'est aucune de ces essences, mets "Inconnue".
+${essenceDonnee
+    ? `ESSENCE : le classeur a confirmé que c'est du ${essenceDonnee}. Mets essence = "${essenceDonnee}" et confiance_essence = "haute". Tiens-en compte pour les défauts : la couleur normale du cœur et du bois décoloré de cette essence n'est pas un défaut à elle seule.`
+    : `ESSENCE : choisis parmi ${ESSENCES.join(', ')}. (Plaine = soft maple ; Merisier = yellow birch.) Regarde le grain, les pores, les rayons, la couleur du cœur et de l'aubier. L'éclairage peut tromper : l'érable et le merisier se ressemblent, regarde surtout le grain et les pores. Si tu hésites, mets confiance_essence = "basse". Si ce n'est aucune de ces essences, mets "Inconnue".`}
 ${avecBout
     ? "ÉPAISSEUR : la deuxième photo montre le bout de la même planche. Sers-t'en pour l'essence (cernes, pores) et pour l'épaisseur en quarts de pouce (4/4 = 1 po, 5/4, 6/4, 8/4, 10/4, 12/4)."
     : 'ÉPAISSEUR : mets "inconnue" sauf si elle se lit clairement sur la photo.'}
@@ -64,10 +67,11 @@ export class ErreurAnalyse extends Error {
  * @param client client Anthropic (ou un faux client dans les tests)
  * @param p { modele, image (base64 JPEG), largeur, hauteur, bout (base64 JPEG ou null) }
  */
-export async function analyserPhoto(client, { modele, image, largeur, hauteur, bout }) {
+export async function analyserPhoto(client, { modele, image, largeur, hauteur, bout, essence = '' }) {
+  const essenceDonnee = ESSENCES.includes(essence) ? essence : '';
   const contenu = [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: image } }];
   if (bout) contenu.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: bout } });
-  contenu.push({ type: 'text', text: consigne(largeur, hauteur, !!bout) });
+  contenu.push({ type: 'text', text: consigne(largeur, hauteur, !!bout, essenceDonnee) });
 
   const rep = await client.beta.messages.create({
     model: modele,
@@ -85,10 +89,13 @@ export async function analyserPhoto(client, { modele, image, largeur, hauteur, b
   try { v = JSON.parse(texte); } catch { throw new ErreurAnalyse('Réponse de l\'IA illisible. Réessaie.', 502); }
   if (!v || !v.planche) throw new ErreurAnalyse('L\'IA n\'a pas trouvé la planche. Encadre-la à la main.', 422);
 
+  const planche = enFractions(v.planche, largeur, hauteur);
+  // Un défaut dont le centre est hors de la planche est sur le fond (tapis, table) : on l'ignore.
+  const dansPlanche = b => { const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2; return cx >= planche[0] && cx <= planche[2] && cy >= planche[1] && cy <= planche[3]; };
   return {
-    planche: enFractions(v.planche, largeur, hauteur),
+    planche,
     defauts: (v.defauts || []).map(d => ({ type: d.type, box: enFractions(d, largeur, hauteur) }))
-      .filter(d => d.box[2] > d.box[0] && d.box[3] > d.box[1]),
+      .filter(d => d.box[2] > d.box[0] && d.box[3] > d.box[1] && dansPlanche(d.box)),
     largeur_po: v.largeur_po,
     longueur_pi: v.longueur_pi,
     echelle: v.echelle,

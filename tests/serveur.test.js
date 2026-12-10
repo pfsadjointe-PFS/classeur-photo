@@ -136,3 +136,28 @@ test('CORS : seule l\'adresse de l\'application est permise', async () => {
 test('enFractions : bornes 0–1', () => {
   assert.deepEqual(enFractions({ x0: -50, y0: 0, x1: 2000, y1: 400 }, 1600, 800), [0, 0, 1, 0.5]);
 });
+
+test('consigne : la planche seulement, jamais le tapis', async () => {
+  const c = fauxClient();
+  await traiter(post({ image: IMG, largeur: 1600, hauteur: 900 }), ENV(), { creerClient: () => c });
+  const texte = c.appels[0].messages[0].content.at(-1).text;
+  assert.match(texte, /tapis/);
+  assert.match(texte, /À L'INTÉRIEUR de la boîte "planche"/);
+});
+
+test('essence donnée par le classeur : transmise à l\'IA ; essence inconnue ignorée', async () => {
+  const c = fauxClient();
+  await traiter(post({ image: IMG, largeur: 1600, hauteur: 900, essence: 'Merisier' }), ENV(), { creerClient: () => c });
+  assert.match(c.appels[0].messages[0].content.at(-1).text, /le classeur a confirmé que c'est du Merisier/);
+  const c2 = fauxClient();
+  await traiter(post({ image: IMG, largeur: 1600, hauteur: 900, essence: 'Pin <script>' }), ENV(), { creerClient: () => c2 });
+  assert.doesNotMatch(c2.appels[0].messages[0].content.at(-1).text, /a confirmé/);
+});
+
+test('défaut sur le fond (hors de la planche) : ignoré', async () => {
+  const rep = { ...REPONSE_IA, defauts: [...REPONSE_IA.defauts, { type: 'tache', x0: 50, y0: 700, x1: 90, y1: 760 }] };
+  const c = fauxClient({ stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(rep) }] });
+  const v = await (await traiter(post({ image: IMG, largeur: 1600, hauteur: 900 }), ENV(), { creerClient: () => c })).json();
+  assert.equal(v.defauts.length, 2);
+  assert.ok(v.defauts.every(d => d.type !== 'tache'));
+});

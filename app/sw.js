@@ -3,7 +3,7 @@
  * Changer VERSION à chaque mise en ligne pour que les téléphones prennent la nouvelle version.
  * Les appels au serveur IA ne sont jamais mis en cache.
  */
-const VERSION = 'classeur-pfs-v7';
+const VERSION = 'classeur-pfs-v8';
 const FICHIERS = [
   './', 'index.html', 'styles.css', 'app.js', 'config.js', 'auth.js', 'registre.js', 'porte.js', 'brouillon.js',
   'reglages.html', 'reglages.js', 'reglages-client.js',

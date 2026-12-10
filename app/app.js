@@ -133,7 +133,9 @@ async function askAI(f, k) {
   const tk = await auth.jeton();
   const r = await fetch(CONFIG.API_URL.replace(/\/$/, '') + '/analyser', {
     method: 'POST', headers: { 'content-type': 'application/json', ...(tk ? { authorization: 'Bearer ' + tk } : {}) },
-    body: JSON.stringify({ image: jpeg64(f.img), largeur: f.img.width, hauteur: f.img.height, bout: bout.img && k === 0 ? jpeg64(bout.img) : null }),
+    body: JSON.stringify({ image: jpeg64(f.img), largeur: f.img.width, hauteur: f.img.height, bout: bout.img && k === 0 ? jpeg64(bout.img) : null,
+      // Essence choisie par le classeur (pas celle devinée par l'IA) : l'IA la prend comme vraie.
+      essence: !esAuto ? $('es').value : '' }),
   });
   if (!r.ok) {
     let m = ''; try { m = (await r.json()).erreur || ''; } catch (e) {}
