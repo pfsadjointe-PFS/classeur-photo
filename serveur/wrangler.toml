@@ -1,0 +1,28 @@
+# Configuration du serveur IA (Cloudflare Workers).
+# AUCUN secret ici : la clé se met avec   npx wrangler secret put ANTHROPIC_API_KEY
+name = "classeur-pfs"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+MODELE = "claude-sonnet-5-5"
+LIMITE_JOUR = "200"
+# Adresse de l'application (GitHub Pages), à remplir au déploiement. Plusieurs : séparer par des virgules.
+ORIGINE_APP = "https://pfsadjointe-pfs.github.io,http://localhost:8080"
+# Microsoft 365 (inscription de l'application dans Entra) — numéros publics, pas des secrets.
+TENANT_ID = "A-REMPLIR"
+CLIENT_ID = "A-REMPLIR"
+DOMAINE = "pfstarmand.com"
+# Qui peut changer les prix et les grades (page Réglages). Courriels séparés par des virgules,
+# ou "*" pour tous les comptes PFS connectés (choix actuel). Chaque changement est noté avec le nom.
+ADMINS = "*"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "classeur-pfs"
+database_id = "2add4700-dc29-484d-ab8c-657860cc8357"
+
+# Photos réduites des planches (Cloudflare R2).
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "classeur-pfs-photos"

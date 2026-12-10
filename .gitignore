@@ -1,0 +1,13 @@
+node_modules/
+# Réglages locaux de l'outil de développement
+.claude/
+# Secrets : ne jamais envoyer sur GitHub
+.env
+.env.*
+.dev.vars
+*.key
+
+# Fichiers locaux de Wrangler
+.wrangler/
+# Script de travail privé (ne pas publier)
+Script Claude Code - Classeur photo NHLA.txt

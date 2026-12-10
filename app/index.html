@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PFS – Classeur photo NHLA</title>
+<meta name="description" content="Classement NHLA des planches par photo — Produits Forestiers St-Armand">
+<meta name="theme-color" content="#1A5C2A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Classeur PFS">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand"><span class="logo" aria-hidden="true">PFS</span><h1>Classeur photo NHLA</h1></div>
+    <div class="qui"><span class="mode" id="mode"></span><span class="nom" id="nom"></span><button class="lien" id="reco" type="button" hidden>Se reconnecter</button><button class="lien" id="deco" type="button" hidden>Se déconnecter</button></div>
+  </div>
+</header>
+
+<nav class="wrap onglets" aria-label="Pages"><a href="./" aria-current="page">Classer</a><a href="resultats.html">Résultats</a><a href="reglages.html">Réglages</a></nav>
+
+<section class="wrap porte" id="porte" hidden>
+  <div class="card">
+    <h2>Réservé aux employés de PFS</h2>
+    <p>Connecte-toi avec ton compte Microsoft 365 de PFS (adresse @pfstarmand.com).</p>
+    <button class="btn y go" id="login" type="button">Se connecter avec Microsoft 365</button>
+    <p class="hint" id="porte-msg" role="alert"></p>
+  </div>
+</section>
+
+<main class="wrap grid" id="app" hidden>
+
+<section class="card">
+  <h2>1. Les photos</h2>
+  <p class="hint">Planche entière, à plat, à la lumière du jour. Mets un ruban ou une feuille 8½ × 11 dans la photo.</p>
+  <div id="faces"></div>
+  <div class="face bout" id="bout"></div>
+  <button class="btn y go" id="ia" type="button" hidden>Relancer l'IA</button>
+  <div id="status" role="status" aria-live="polite"></div>
+  <details class="aide"><summary>Corriger au doigt</summary>
+    <p class="hint"><b>Planche</b> : encadre la planche avec le doigt.<br><b>Défaut</b> : encadre un défaut.<br>Touche un défaut pour l'enlever.<br><b>Annuler</b> : revient en arrière.</p>
+  </details>
+
+  <h2 class="mt">2. La planche</h2>
+  <div class="row2">
+    <div><label for="w">Largeur (po)</label><input id="w" type="text" inputmode="decimal" placeholder="ex. 6 1/4" autocomplete="off"></div>
+    <div><label for="l">Longueur (pi)</label><input id="l" type="text" inputmode="decimal" placeholder="ex. 9" autocomplete="off"></div>
+  </div>
+  <p class="hint">Avec l'IA : laisse vide, elle mesure avec le ruban ou la feuille.</p>
+  <div class="row2">
+    <div><label for="ep">Épaisseur</label><select id="ep"><option value="4">4/4</option><option value="5">5/4</option><option value="6">6/4</option><option value="8">8/4</option><option value="10">10/4</option><option value="12">12/4</option></select></div>
+    <div><label for="px">Prix $/1000 pmp</label><input id="px" type="number" inputmode="decimal" min="0" placeholder="optionnel"><span class="note" id="pxsrc"></span></div>
+  </div>
+  <label for="es">Essence</label>
+  <select id="es"></select>
+</section>
+
+<section class="card res" id="res">
+  <div class="head">
+    <div class="gradebox"><small>Grade NHLA</small><div class="big" id="grade">—</div></div>
+    <dl class="facts" id="facts"></dl>
+  </div>
+  <p class="note" id="msg"></p>
+  <div id="boards"></div>
+  <div>
+    <h3>Unités sur la face la moins bonne</h3>
+    <div class="scroll"><table><thead><tr><th>Grade</th><th class="n">Requis</th><th class="n">Trouvé</th><th class="n">Coupes max</th><th>Résultat</th></tr></thead><tbody id="req"></tbody></table></div>
+  </div>
+  <div>
+    <h3>Coupes retenues</h3>
+    <div class="scroll"><table><thead><tr><th>Coupe</th><th class="n">Largeur</th><th class="n">Longueur</th><th class="n">Unités</th></tr></thead><tbody id="cuts"></tbody></table></div>
+  </div>
+  <div class="test" id="test">
+    <h3>Enregistrer la planche</h3>
+    <div class="row2">
+      <div><label for="tno">No de planche</label><input id="tno" type="text" placeholder="ex. 12" autocomplete="off"></div>
+      <div><label for="tcl">Grade du classeur <span class="hint">(mode test)</span></label><select id="tcl"><option value="">—</option></select></div>
+    </div>
+    <p class="hint">Mode test : entre le grade que le classeur donne à la main. Sinon, laisse « — ».</p>
+    <div class="actions"><button class="btn y" id="tsave" type="button">Enregistrer la planche</button></div>
+    <p class="note" id="tmsg" role="status" aria-live="polite"></p>
+  </div>
+  <div class="actions"><button class="btn y" id="nx" type="button">Nouvelle planche</button><button class="btn" id="cp" type="button">Copier le résumé</button><span class="note" id="cpmsg"></span></div>
+
+  <div class="test">
+    <h3>Mes planches (cet appareil)</h3>
+    <p class="note" id="envoi"></p>
+    <div class="scroll"><table><thead><tr><th>No</th><th>Essence</th><th>Dimensions</th><th>Application</th><th>Classeur</th><th>Pareil ?</th><th>Envoi</th></tr></thead><tbody id="tlist"></tbody></table></div>
+    <p class="big score" id="tscore"></p>
+    <div class="actions"><button class="btn" id="tcopy" type="button">Copier pour Excel</button><button class="btn" id="tclear" type="button">Effacer les planches envoyées</button></div>
+  </div>
+  <p class="note">Marge de ¼ po gardée autour de chaque défaut. Règles simplifiées : FAS, F1F, Selects, No. 1 Common, No. 2A, No. 3A. Vérifie toujours au ruban avant de couper.</p>
+</section>
+
+</main>
+<script src="vendor/msal-browser.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

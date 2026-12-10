@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PFS – Réglages du classeur photo</title>
+<meta name="theme-color" content="#1A5C2A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand"><span class="logo" aria-hidden="true">PFS</span><h1>Réglages</h1></div>
+    <div class="qui"><span class="mode" id="mode"></span><span class="nom" id="nom"></span><button class="lien" id="reco" type="button" hidden>Se reconnecter</button><button class="lien" id="deco" type="button" hidden>Se déconnecter</button></div>
+  </div>
+</header>
+
+<nav class="wrap onglets" aria-label="Pages"><a href="./">Classer</a><a href="resultats.html">Résultats</a><a href="reglages.html" aria-current="page">Réglages</a></nav>
+
+<section class="wrap porte" id="porte" hidden>
+  <div class="card">
+    <h2>Réservé aux employés de PFS</h2>
+    <p>Connecte-toi avec ton compte Microsoft 365 de PFS (adresse @pfstarmand.com).</p>
+    <button class="btn y go" id="login" type="button">Se connecter avec Microsoft 365</button>
+    <p class="hint" id="porte-msg" role="alert"></p>
+  </div>
+</section>
+
+<main class="wrap res" id="app" hidden style="padding-top:14px;padding-bottom:24px">
+
+<p class="note" id="etat" role="status" aria-live="polite"></p>
+
+<section class="card">
+  <h2>Liste de prix ($ / 1000 pmp)</h2>
+  <p class="hint">Sert à calculer la valeur de chaque planche. Case vide = pas de prix. Tu peux coller un bloc copié d'Excel (essences en lignes, grades en colonnes) dans la première case.</p>
+  <div class="filtres" style="margin-top:8px"><div><label for="ep">Épaisseur</label><select id="ep"></select></div></div>
+  <div class="scroll" style="margin-top:10px"><table class="grille" id="tPrix"></table></div>
+  <div class="actions"><button class="btn y admin" id="sPrix" type="button">Enregistrer les prix</button><span class="note" id="mPrix"></span></div>
+  <p class="note" id="iPrix"></p>
+</section>
+
+<section class="card">
+  <h2>Grades de PFS</h2>
+  <p class="hint">Les grades export et les grades internes de PFS, avec leur équivalent NHLA. Les grades internes pourront être ajoutés plus tard.</p>
+  <h3 style="margin-top:12px">Grades export</h3>
+  <div class="scroll"><table class="grille"><thead><tr><th>Code</th><th>Nom</th><th>Équivalent NHLA</th><th class="admin"></th></tr></thead><tbody id="tExp"></tbody></table></div>
+  <div class="actions"><button class="btn admin" id="aExp" type="button">+ Ajouter un grade export</button></div>
+  <h3 style="margin-top:16px">Grades internes</h3>
+  <div class="scroll"><table class="grille"><thead><tr><th>Code</th><th>Nom</th><th>Équivalent NHLA</th><th>Grade export</th><th class="admin"></th></tr></thead><tbody id="tInt"></tbody></table></div>
+  <div class="actions"><button class="btn admin" id="aInt" type="button">+ Ajouter un grade interne</button></div>
+  <div class="actions"><button class="btn y admin" id="sGr" type="button">Enregistrer les grades</button><span class="note" id="mGr"></span></div>
+  <p class="note" id="iGr"></p>
+</section>
+
+<section class="card">
+  <h3>Dernières modifications</h3>
+  <div class="scroll"><table><thead><tr><th>Quand</th><th>Qui</th><th>Quoi</th></tr></thead><tbody id="tHist"></tbody></table></div>
+</section>
+
+</main>
+<script src="vendor/msal-browser.min.js"></script>
+<script type="module" src="reglages.js"></script>
+</body>
+</html>

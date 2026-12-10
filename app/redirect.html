@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion</title>
+<style>body{font:18px system-ui,sans-serif;color:#1A5C2A;display:grid;place-items:center;min-height:90vh;margin:0}</style>
+</head>
+<body>
+<p>Connexion en cours…</p>
+<!-- Page de retour de Microsoft 365 (« pont » MSAL v5). Ne rien ajouter d'autre ici. -->
+<script src="vendor/msal-redirect-bridge.min.js"></script>
+<script>msalRedirectBridge.broadcastResponseToMainFrame().catch(function (e) { console.error('Connexion :', e); });</script>
+</body>
+</html>

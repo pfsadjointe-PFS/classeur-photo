@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PFS – Classeur photo NHLA</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf8f4,#151617);--card:light-dark(#fff,#1f2123);--ink:light-dark(#1b1d1f,#eceae6);--mute:light-dark(#5d6166,#a3a7ac);--line:light-dark(#e2ded6,#33363a);--cray:#f5c400;--def:#d6342c;--ok:light-dark(#1f7a3d,#5cc983)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+.band{padding:16px max(4vw,14px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,select{font:inherit;font-size:16px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cray);outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:clamp(28px,5vw,42px)}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h2{font-size:22px;margin-bottom:8px}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
+input[type=text],input[type=number],input[type=password],select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.y{background:var(--cray);color:#1b1d1f;border:0}
+.go{width:100%;min-height:52px;margin-top:14px;font-size:18px}
+.go:disabled{opacity:.55}
+#status{min-height:22px;font-size:14px;margin-top:8px;color:var(--mute)}#status.err{color:var(--def)}
+.face{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:12px}
+.face h3{margin:0 0 6px;font-size:17px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.pick{display:block;text-align:center;padding:18px;border:2px dashed var(--line);border-radius:8px;cursor:pointer;font-weight:600}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+canvas.ed{display:block;max-width:100%;max-height:60vh;margin:6px auto;touch-action:none;border-radius:6px;cursor:crosshair}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.res{display:grid;gap:16px}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:520px){.head{grid-template-columns:minmax(0,1fr)}}
+.gradebox{background:var(--cray);color:#1b1d1f;border-radius:10px;padding:12px 18px;text-align:center;min-width:150px}
+.gradebox small{display:block;font-size:13px;font-weight:600}.big{font-size:clamp(32px,6vw,48px)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px 14px;margin:0}
+.facts div{border-top:1px solid var(--line);padding-top:6px}.facts dt{font-size:13px;color:var(--mute)}.facts dd{margin:0;font-weight:600;white-space:nowrap}
+canvas.board{width:100%;display:block;border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:600}td.n,th.n{text-align:right;white-space:nowrap}
+.yes{color:var(--ok);font-weight:600}.no{color:var(--def);font-weight:600}
+.note{font-size:13px;color:var(--mute);margin:0}
+.test{border-top:2px solid var(--cray);padding-top:12px}
+details.set{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}details.set summary{cursor:pointer;font-weight:600;min-height:32px}
+@media(max-width:600px){table{font-size:13px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band wrap"><h1>Classeur photo NHLA</h1><span class="note" id="mode"></span></header>
+<main class="band" style="padding-top:0"><div class="wrap grid">
+
+<section class="card">
+<h2>1. Les photos</h2>
+<p class="hint">Planche entière, à plat, lumière du jour, ruban ou feuille 8½ × 11 visible. L'IA trouve tout. Corrige au doigt si besoin : <b>Planche</b> = encadrer la planche, <b>Défaut</b> = encadrer un défaut, toucher un défaut = l'enlever.</p>
+<div id="faces"></div>
+<button class="btn y go" id="ia" type="button">Relancer l'IA</button>
+<div id="status" role="status"></div>
+<h2 style="margin-top:16px">2. Ce que l'IA a trouvé</h2>
+<div class="row2">
+<div><label for="w">Largeur (po)</label><input id="w" type="text" inputmode="decimal" placeholder="ex. 6 1/4"></div>
+<div><label for="l">Longueur (pi)</label><input id="l" type="text" inputmode="decimal" placeholder="ex. 9"></div>
+</div>
+<p class="hint">Avec l'IA : laisse vide. Elle mesure avec le ruban ou une feuille 8½ × 11 po posée sur la planche.</p>
+<div class="row2">
+<div><label for="ep">Épaisseur</label><select id="ep"><option value="4">4/4</option><option value="5">5/4</option><option value="6">6/4</option><option value="8">8/4</option><option value="10">10/4</option><option value="12">12/4</option></select></div>
+<div><label for="px">Prix $/1000 pmp</label><input id="px" type="number" inputmode="decimal" min="0" placeholder="optionnel"></div>
+</div>
+<label for="es">Essence</label>
+<select id="es"><option value="">—</option><option>Érable dur</option><option>Érable mou</option><option>Merisier</option><option>Chêne rouge</option><option>Chêne blanc</option><option>Frêne</option><option>Noyer noir</option><option>Cerisier</option><option>Tilleul</option><option>Hêtre</option><option>Peuplier</option></select>
+
+
+
+<details class="set" id="setwrap"><summary>Réglages IA (une fois par appareil)</summary>
+<label for="key">Clé API Anthropic</label><input id="key" type="password" autocomplete="off" placeholder="sk-ant-...">
+<label for="mdl">Modèle</label><input id="mdl" type="text" value="claude-sonnet-5-5">
+<p class="hint">Sans clé, le mode manuel marche quand même. La clé reste seulement sur cet appareil.</p>
+<button class="btn" id="savekey" type="button" style="margin-top:8px">Enregistrer</button> <button class="btn" id="delkey" type="button" style="margin-top:8px">Effacer la clé</button>
+</details>
+</section>
+
+<section class="card res" id="res">
+<div class="head"><div class="gradebox"><small>Grade NHLA</small><div class="big" id="grade">—</div></div><dl class="facts" id="facts"></dl></div>
+<p class="note" id="msg"></p>
+<div id="boards"></div>
+<div><h2 style="font-size:20px;margin-bottom:6px">Unités sur la face la moins bonne</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Grade</th><th class="n">Requis</th><th class="n">Trouvé</th><th class="n">Coupes max</th><th>Résultat</th></tr></thead><tbody id="req"></tbody></table></div></div>
+<div><h2 style="font-size:20px;margin-bottom:6px">Coupes retenues</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Coupe</th><th class="n">Largeur</th><th class="n">Longueur</th><th class="n">Unités</th></tr></thead><tbody id="cuts"></tbody></table></div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn y" id="nx" type="button">Nouvelle planche</button><button class="btn" id="cp" type="button">Copier le résumé</button><span class="note" id="cpmsg"></span></div>
+<div class="test" id="test">
+<h2 style="font-size:20px;margin:0 0 6px">Mode test : comparer avec le classeur</h2>
+<div class="row2">
+<div><label for="tno">No de planche</label><input id="tno" type="text" placeholder="ex. 12"></div>
+<div><label for="tcl">Grade du classeur</label><select id="tcl"><option value="">—</option><option>FAS</option><option>F1F</option><option>Selects</option><option>No. 1 Common</option><option>No. 2A Common</option><option>No. 3A Common</option><option>3B ou moins</option></select></div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn y" id="tsave" type="button">Enregistrer ce test</button><button class="btn" id="tcopy" type="button">Copier les résultats</button><button class="btn" id="tclear" type="button">Effacer les tests</button></div>
+<p class="note" id="tmsg" style="margin-top:6px"></p>
+<div style="overflow-x:auto"><table><thead><tr><th>No</th><th>Essence</th><th>Dimensions</th><th>Application</th><th>Classeur</th><th>Pareil ?</th></tr></thead><tbody id="tlist"></tbody></table></div>
+<p class="big" id="tscore" style="font-size:28px;margin-top:8px"></p>
+</div>
+<p class="note">Marge de ¼ po gardée autour de chaque défaut. Règles simplifiées : FAS, F1F, Selects, No. 1 Common, No. 2A, No. 3A. Vérifie toujours au ruban avant de couper.</p>
+</section>
+</div></main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL=['#f5c400','#2fb8d6','#9b6cff','#ff8a3d','#3ddc84','#ff5fa2'];
+const MARGIN=0.25;
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+let sampleFn=null;
+const faces=[{n:'Face 1',img:null,box:null,defs:[],tool:'box'},{n:'Face 2',img:null,box:null,defs:[],tool:'box'}];
+let hist=[];
+
+for(const id of ['ep','px','es']){const v=ls.get('pfs-nhla-'+id);if(v)$(id).value=v}
+$('key').value=ls.get('pfs-nhla-key')||'';$('mdl').value=ls.get('pfs-nhla-mdl')||'claude-sonnet-5-5';
+const modeTxt=()=>{const on=!!sampleFn||!!$('key').value;$('mode').textContent=on?'Mode IA + manuel':'Mode manuel';$('ia').hidden=!on};
+modeTxt();
+$('savekey').onclick=()=>{ls.set('pfs-nhla-key',$('key').value.trim()||null);ls.set('pfs-nhla-mdl',$('mdl').value.trim());modeTxt();$('status').textContent='Réglages enregistrés.'};
+$('delkey').onclick=()=>{$('key').value='';ls.set('pfs-nhla-key',null);modeTxt()};
+
+function num(v){v=String(v||'').trim().replace(',','.');if(!v)return NaN;const m=v.match(/^(\d+(?:\.\d+)?)?\s*(?:(\d+)\s*\/\s*(\d+))?$/);if(!m)return NaN;let n=m[1]?+m[1]:0;if(m[2])n+=m[2]/m[3];return n>0?n:NaN}
+function frac(x){const w=Math.floor(x+1e-9),r=Math.round((x-w)*8)/8;if(r>=1)return String(w+1);const f={0.125:'⅛',0.25:'¼',0.375:'⅜',0.5:'½',0.625:'⅝',0.75:'¾',0.875:'⅞'}[r];return f?(w?w:'')+f:String(w)}
+const fr=x=>String(Math.round(x*100)/100).replace('.',',');
+
+/* ---- Règles NHLA ---- */
+function rules(sm){const c=(v,a,b)=>Math.max(a,Math.min(b,v));return[
+ {g:'FAS',need:sm*10,max:c(Math.floor(sm/4),1,4),min:[[4,5],[3,7]]},
+ {g:'No. 1 Common',need:sm===1?12:sm===2?18:sm*8,max:sm<=2?1:c(Math.floor((sm+1)/3),1,5),min:[[4,2],[3,3]]},
+ {g:'No. 2A Common',need:sm===1?8:sm*6,max:c(Math.floor(sm/2),1,7),min:[[3,2]]},
+ {g:'No. 3A Common',need:sm*4,max:12,min:[[3,2]]}]}
+function cands(W,Lin,obs,min){
+ const xs=[0,Lin],ys=[0,W];for(const o of obs){xs.push(o.x0,o.x1);ys.push(o.y0,o.y1)}
+ const X=[...new Set(xs.map(v=>Math.max(0,Math.min(Lin,v))))].sort((a,b)=>a-b),Y=[...new Set(ys.map(v=>Math.max(0,Math.min(W,v))))].sort((a,b)=>a-b);
+ const out=[];
+ for(let i=0;i<X.length;i++)for(let j=i+1;j<X.length;j++){const lf=(X[j]-X[i])/12;
+  for(let k=0;k<Y.length;k++)for(let m=k+1;m<Y.length;m++){const w=Y[m]-Y[k];
+   if(!min.some(([mw,ml])=>w>=mw-1e-6&&lf>=ml-1e-6))continue;
+   const r={x0:X[i],x1:X[j],y0:Y[k],y1:Y[m]};
+   if(obs.some(o=>o.x0<r.x1-1e-6&&o.x1>r.x0+1e-6&&o.y0<r.y1-1e-6&&o.y1>r.y0+1e-6))continue;
+   r.u=w*lf;out.push(r)}}
+ return out.sort((a,b)=>b.u-a.u)}
+function bestCuts(W,Lin,obs,rule){
+ const go=(o,d)=>{if(!d)return{u:0,cuts:[]};const cs=cands(W,Lin,o,rule.min);if(!cs.length)return{u:0,cuts:[]};
+  const B=rule.max-d<2?5:1;let best={u:0,cuts:[]};
+  for(const c of cs.slice(0,B)){const r=go(o.concat([c]),d-1);if(c.u+r.u>best.u)best={u:c.u+r.u,cuts:[c,...r.cuts]}}
+  return best};
+ return go(obs,rule.max)}
+function gradeFace(bd,W,L){
+ const Lin=L*12,sm=Math.max(1,Math.floor(W*L/12+0.5));
+ const obs=bd.map(d=>({x0:d.a0*Lin-MARGIN,x1:d.a1*Lin+MARGIN,y0:d.c0*W-MARGIN,y1:d.c1*W+MARGIN}));
+ const res=rules(sm).map(r=>{const b=bestCuts(W,Lin,obs,r);return{...r,u:b.u,cuts:b.cuts,ok:b.u>=r.need-1e-6}});
+ const rank=res.findIndex(r=>r.ok);return{sm,res,rank:rank<0?4:rank}}
+function boardGrade(W,L,fs){
+ if(L<4||W<3)return{g:'Hors normes',why:'Moins de 3 po × 4 pi.'};
+ const rk=fs.map(f=>f.rank),best=Math.min(...rk),worst=Math.max(...rk),two=fs.length>1;
+ if(W>=6&&L>=8&&best===0&&worst===0&&two)return{g:'FAS'};
+ if(W>=6&&L>=8&&best===0&&worst<=1&&two)return{g:'F1F'};
+ if(W>=4&&L>=6&&best===0&&worst<=1&&two)return{g:'Selects'};
+ if(!two&&W>=4&&L>=6&&best===0)return{g:'FAS / Selects ?',why:'Une seule face. Ajoute la face 2.'};
+ return{g:['No. 1 Common','No. 1 Common','No. 2A Common','No. 3A Common','3B ou moins'][worst]}}
+
+/* ---- Photo -> planche redressée ---- */
+const vert=f=>{const [x0,y0,x1,y1]=f.box;return (y1-y0)*f.img.height>(x1-x0)*f.img.width};
+function toBoard(f){
+ const [bx0,by0,bx1,by1]=f.box,bw=bx1-bx0,bh=by1-by0,v=vert(f),cl=x=>Math.max(0,Math.min(1,x));
+ return f.defs.map(d=>{const [x0,y0,x1,y1]=d;return v?{a0:cl((y0-by0)/bh),a1:cl((y1-by0)/bh),c0:cl((bx1-x1)/bw),c1:cl((bx1-x0)/bw)}:{a0:cl((x0-bx0)/bw),a1:cl((x1-bx0)/bw),c0:cl((y0-by0)/bh),c1:cl((y1-by0)/bh)}}).filter(d=>d.a1>d.a0&&d.c1>d.c0)}
+
+async function prep(file){
+ let src;try{src=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){src=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=URL.createObjectURL(file)})}
+ const k=Math.min(1,1600/Math.max(src.width,src.height)),c=document.createElement('canvas');c.width=Math.round(src.width*k);c.height=Math.round(src.height*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c}
+
+/* ---- Éditeur des faces ---- */
+function buildFaces(){
+ $('faces').innerHTML=faces.map((f,i)=>`<div class="face" data-i="${i}"><h3>${f.n}<span class="tools">${f.img?`<button class="btn ${f.tool==='box'?'on':''}" data-t="box" type="button">Planche</button><button class="btn ${f.tool==='def'?'on':''}" data-t="def" type="button">Défaut</button><button class="btn" data-t="undo" type="button">Annuler</button><button class="btn" data-t="del" type="button" aria-label="Retirer la photo">✕</button>`:''}</span></h3>${f.img?`<canvas class="ed" data-i="${i}"></canvas><p class="hint">${f.box?f.defs.length+' défaut(s) marqué(s)':'Encadre la planche avec le doigt.'}</p>`:`<label class="pick">Prendre ou choisir une photo<input type="file" accept="image/*" capture="environment" data-i="${i}"></label>`}</div>`).join('');
+ drawEd()}
+function drawEd(){
+ document.querySelectorAll('canvas.ed').forEach(cv=>{const f=faces[+cv.dataset.i],W=f.img.width,H=f.img.height;cv.width=W;cv.height=H;
+  const x=cv.getContext('2d');x.drawImage(f.img,0,0);const lw=Math.max(2,W/300);
+  if(f.box){x.setLineDash([lw*4,lw*3]);x.lineWidth=lw*1.5;x.strokeStyle='#f5c400';const [a,b,c,d]=f.box;x.strokeRect(a*W,b*H,(c-a)*W,(d-b)*H);x.setLineDash([])}
+  x.lineWidth=lw;for(const d of f.defs){x.strokeStyle='#d6342c';x.fillStyle='rgba(214,52,44,.25)';x.fillRect(d[0]*W,d[1]*H,(d[2]-d[0])*W,(d[3]-d[1])*H);x.strokeRect(d[0]*W,d[1]*H,(d[2]-d[0])*W,(d[3]-d[1])*H)}
+  if(f.tmp){x.strokeStyle=f.tool==='box'?'#f5c400':'#d6342c';x.lineWidth=lw*1.5;const t=f.tmp;x.strokeRect(Math.min(t[0],t[2])*W,Math.min(t[1],t[3])*H,Math.abs(t[2]-t[0])*W,Math.abs(t[3]-t[1])*H)}})}
+
+$('faces').addEventListener('change',async e=>{const inp=e.target.closest('input[type=file]');if(!inp||!inp.files[0])return;const f=faces[+inp.dataset.i];
+ try{f.img=await prep(inp.files[0]);f.box=null;f.defs=[];f.tool='box';hist=[];buildFaces();render();if(sampleFn||$('key').value)runAI();else $('status').textContent='Photo prête. Encadre la planche puis les défauts.'}catch(err){$('status').className='err';$('status').textContent='Photo illisible. Essaie en JPEG.'}});
+$('faces').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;const i=+b.closest('.face').dataset.i,f=faces[i],t=b.dataset.t;
+ if(t==='box'||t==='def')f.tool=t;
+ if(t==='undo'){const h=hist.filter(h=>h.i===i).pop();if(h){hist.splice(hist.lastIndexOf(h),1);f.box=h.box;f.defs=h.defs}}
+ if(t==='del'){f.img=null;f.box=null;f.defs=[]}
+ buildFaces();render()});
+const pt=(cv,e)=>{const r=cv.getBoundingClientRect();return[Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]};
+let drag=null;
+$('faces').addEventListener('pointerdown',e=>{const cv=e.target.closest('canvas.ed');if(!cv)return;e.preventDefault();cv.setPointerCapture(e.pointerId);const p=pt(cv,e);drag={cv,f:faces[+cv.dataset.i],i:+cv.dataset.i,p};});
+$('faces').addEventListener('pointermove',e=>{if(!drag)return;const p=pt(drag.cv,e);drag.f.tmp=[...drag.p,...p];drawEd()});
+$('faces').addEventListener('pointerup',e=>{if(!drag)return;const {f,i,p:s,cv}=drag,p=pt(cv,e);drag=null;f.tmp=null;
+ const r=[Math.min(s[0],p[0]),Math.min(s[1],p[1]),Math.max(s[0],p[0]),Math.max(s[1],p[1])],small=(r[2]-r[0])*cv.clientWidth<10&&(r[3]-r[1])*cv.clientHeight<10;
+ hist.push({i,box:f.box,defs:f.defs.slice()});
+ if(small){const k=f.defs.findIndex(d=>p[0]>=d[0]-.01&&p[0]<=d[2]+.01&&p[1]>=d[1]-.01&&p[1]<=d[3]+.01);if(k>=0)f.defs.splice(k,1);else hist.pop()}
+ else if(f.tool==='box'){f.box=r;f.tool='def'}else f.defs.push(r);
+ buildFaces();render()});
+
+/* ---- IA (optionnelle) ---- */
+const PROMPT=`Tu es un classeur de bois franc NHLA. Sur cette photo, il y a UNE planche de bois scié (une face). Trouve la planche et tous ses défauts visibles qui empêchent une coupe claire : nœuds, fentes, gerces, flache, pourriture, trous, moelle, taches fortes, et les nœuds du chant visibles depuis cette face.
+Coordonnées en fractions de l'image entière, 0 à 1 (x vers la droite, y vers le bas). Encadre chaque défaut serré. La boîte "planche" suit la planche au plus près.
+MESURES : trouve une référence d'échelle dans la photo. D'abord un ruban à mesurer ou une règle (lis les graduations). Sinon une feuille de papier lettre 8½ × 11 po posée sur ou à côté de la planche. Sinon un objet de taille connue (bloc de béton 16 po, tuile de plancher 12 po). Avec cette échelle, mesure la largeur de la planche en pouces (au 1/4 po près) et la longueur en pieds (arrondie au pied entier inférieur, règle NHLA). Si aucune échelle n'est visible, donne ta meilleure estimation et mets "echelle":"aucune".
+ESSENCE : choisis parmi Érable dur, Érable mou, Merisier, Chêne rouge, Chêne blanc, Frêne, Noyer noir, Cerisier, Tilleul, Hêtre, Peuplier. Regarde le grain, les pores, les rayons, la couleur du cœur et de l'aubier.
+Réponds UNIQUEMENT en JSON :
+{"planche":[x0,y0,x1,y1],"defauts":[{"type":"nœud","box":[x0,y0,x1,y1]}],"largeur_po":6.25,"longueur_pi":9,"echelle":"ruban|feuille|objet|aucune","essence":"...","confiance_essence":"haute|moyenne|basse","couleur":"...","remarque":"une phrase courte"}`;
+async function askAI(f){
+ if(sampleFn){const blob=await new Promise(r=>f.img.toBlob(r,'image/jpeg',.85));
+  const v=await sampleFn.json(PROMPT,{images:[blob],modelTier:'complex'});
+  if(!v||!Array.isArray(v.planche)||v.planche.length!==4)throw new Error('L\'IA n\'a pas trouvé la planche. Encadre-la à la main.');
+  f.box=v.planche.map(Number);f.defs=(v.defauts||[]).filter(d=>Array.isArray(d.box)&&d.box.length===4).map(d=>d.box.map(Number));f.tool='def';return v}
+ const b64=f.img.toDataURL('image/jpeg',.85).split(',')[1];
+ const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':$('key').value.trim(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+  body:JSON.stringify({model:$('mdl').value.trim()||'claude-sonnet-5-5',max_tokens:2000,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}},{type:'text',text:PROMPT}]}]})});
+ if(r.status===401)throw new Error('Clé API refusée. Vérifie les réglages.');
+ if(r.status===429)throw new Error('Trop de demandes. Réessaie dans une minute.');
+ if(!r.ok)throw new Error('Erreur IA ('+r.status+').');
+ const j=await r.json(),t=(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');
+ const v=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+ if(!Array.isArray(v.planche)||v.planche.length!==4)throw new Error('L\'IA n\'a pas trouvé la planche. Encadre-la à la main.');
+ f.box=v.planche.map(Number);f.defs=(v.defauts||[]).filter(d=>Array.isArray(d.box)&&d.box.length===4).map(d=>d.box.map(Number));f.tool='def';return v}
+const runAI=async()=>{const s=$('status'),todo=faces.filter(f=>f.img);s.className='';
+ if(!todo.length){s.className='err';s.textContent='Ajoute d\'abord une photo.';return}
+ $('ia').disabled=true;s.textContent='L\'IA examine '+(todo.length>1?'les deux faces':'la face')+' : mesures, essence, défauts…';
+ try{const out=await Promise.all(todo.map(askAI));hist=[];
+  const pick=k=>{const vs=out.map(o=>+o[k]).filter(x=>x>0);return vs.length?vs.reduce((a,b)=>a+b)/vs.length:0};
+  const lw=pick('largeur_po'),ll=pick('longueur_pi'),sc=out.map(o=>o.echelle).find(e=>e&&e!=='aucune');
+  est=[];if(lw&&(!$('w').value||wAuto)){$('w').value=(q=>{const i=Math.floor(q),r=Math.round((q-i)*4);return r===0?String(i):r===4?String(i+1):(i?i+' ':'')+(r===2?'1/2':r+'/4')})(lw);wAuto=true;est.push('largeur')}
+  if(ll&&(!$('l').value||lAuto)){$('l').value=String(Math.floor(ll));lAuto=true;est.push('longueur')}
+  const v=out.find(o=>o.essence)||out[0];
+  if(v.essence&&(!$('es').value||esAuto)){const o=[...$('es').options].find(o=>o.text.toLowerCase()===String(v.essence).toLowerCase());if(o){$('es').value=o.text;esAuto=true;aiEs=''}else aiEs=v.essence}
+  aiRem=[est.length?'Mesures lues par l\'IA ('+(sc?'échelle : '+sc:'sans échelle, estimation')+') — vérifie au ruban.':'',v.essence?'Essence : '+v.essence+(v.confiance_essence?' (confiance '+v.confiance_essence+')':'')+'.':'',v.couleur?'Couleur : '+v.couleur+'.':'',...out.map(o=>o.remarque)].filter(Boolean).join(' ');
+  s.textContent='Fait. Vérifie : ajoute un défaut oublié, touche un faux défaut pour l\'enlever.';buildFaces();render();
+  if(innerWidth<860)$('res').scrollIntoView({behavior:'smooth'})}
+ catch(e){s.className='err';s.textContent=e&&e.code==='not_granted'?'Accès à l\'IA refusé.':e&&e.code==='rate_limited'?'Trop de demandes. Réessaie dans une minute.':/fetch|network/i.test(e.message||'')?'Pas d\'Internet ou accès bloqué. Le mode manuel marche toujours.':e.message}
+ finally{$('ia').disabled=false}};
+$('ia').addEventListener('click',runAI);
+let aiEs='',aiRem='',est=[],wAuto=false,lAuto=false,esAuto=false;
+
+/* ---- Résultat ---- */
+let last=null;
+function render(){
+ const W=num($('w').value),L=num($('l').value),ready=faces.filter(f=>f.img&&f.box);
+ if(!(W>0)||!(L>0)||!ready.length){$('grade').textContent='—';$('facts').innerHTML='';$('boards').innerHTML='';$('req').innerHTML='';$('cuts').innerHTML='';
+  $('msg').textContent=!(W>0)||!(L>0)?'Entre la largeur et la longueur mesurées.':'Ajoute une photo et encadre la planche.';last=null;return}
+ const bds=ready.map(toBoard),fs=bds.map(b=>gradeFace(b,W,L)),bg=boardGrade(W,L,fs);
+ const pi=fs.reduce((a,f,i)=>f.rank>=fs[a].rank?i:a,0),poor=fs[pi];
+ const gi=['No. 1 Common','No. 2A Common','No. 3A Common'].includes(bg.g)?poor.res.findIndex(r=>r.g===bg.g):bg.g==='3B ou moins'?3:Math.min(poor.rank,3);
+ const show=poor.res[Math.max(0,gi)],nxt=gi>0?poor.res[gi-1]:null;
+ const ep=+$('ep').value,pmp=ep/4*W*L/12,px=+$('px').value,es=$('es').value||(aiEs?aiEs+' (IA)':'—');
+ $('grade').textContent=bg.g;
+ const F=[['Dimensions',frac(W)+' po × '+fr(L)+' pi'],['Surface mesurée',poor.sm+' pi²'],['Unités totales',poor.sm*12],['Volume',fr(pmp)+' pmp'],['Essence',es]];if(px>0)F.push(['Valeur',fr(pmp*px/1000)+' $']);
+ $('facts').innerHTML=F.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
+ $('msg').textContent=[bg.why,aiRem,nxt?'Manque '+fr(nxt.need-nxt.u)+' unités pour '+nxt.g+'.':''].filter(Boolean).join(' ');
+ $('boards').innerHTML=ready.map((f,i)=>`<div><b>${esc(f.n)}</b>${ready.length>1&&i===pi?' <span class="note">(moins bonne)</span>':''}<canvas class="board" data-k="${i}"></canvas></div>`).join('');
+ $('req').innerHTML=poor.res.map(r=>`<tr><td>${esc(r.g)}</td><td class="n">${r.need}</td><td class="n">${fr(r.u)}</td><td class="n">${r.max}</td><td class="${r.ok?'yes':'no'}">${r.ok?'Oui':'Manque '+fr(r.need-r.u)}</td></tr>`).join('');
+ $('cuts').innerHTML=show.cuts.length?show.cuts.map((c,k)=>`<tr><td><span style="color:${COL[k%6]};font-weight:700">■</span> ${String.fromCharCode(65+k)}</td><td class="n">${frac(c.y1-c.y0)} po</td><td class="n">${fr((c.x1-c.x0)/12)} pi</td><td class="n">${fr(c.u)}</td></tr>`).join('')+`<tr><td><b>Total</b> (${esc(show.g)})</td><td></td><td></td><td class="n"><b>${fr(show.u)}</b> / ${show.need}</td></tr>`:'<tr><td colspan="4">Aucune coupe claire assez grande.</td></tr>';
+ last={W,L,bg,show,pi,nxt,pmp,px,es,ready,bds};drawBoards()}
+function drawBoards(){
+ if(!last)return;const {W,L,show,pi,ready,bds}=last,Lin=L*12;
+ document.querySelectorAll('canvas.board').forEach(cv=>{const k=+cv.dataset.k,f=ready[k],cw=cv.clientWidth||600,H=Math.round(Math.max(80,Math.min(190,cw*W/Lin*3))),dpr=devicePixelRatio||1;
+  cv.style.height=H+'px';cv.width=Math.round(cw*dpr);cv.height=Math.round(H*dpr);const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+  const [bx0,by0,bx1,by1]=f.box,iw=f.img.width,ih=f.img.height;
+  if(!vert(f))x.drawImage(f.img,bx0*iw,by0*ih,(bx1-bx0)*iw,(by1-by0)*ih,0,0,cw,H);
+  else{x.save();x.translate(0,H);x.rotate(-Math.PI/2);x.drawImage(f.img,bx0*iw,by0*ih,(bx1-bx0)*iw,(by1-by0)*ih,0,0,H,cw);x.restore()}
+  x.lineWidth=2;for(const d of bds[k]){x.strokeStyle='#d6342c';x.fillStyle='rgba(214,52,44,.25)';const r=[d.a0*cw,d.c0*H,(d.a1-d.a0)*cw,(d.c1-d.c0)*H];x.fillRect(...r);x.strokeRect(...r)}
+  if(k===pi){const sx=cw/Lin,sy=H/W;show.cuts.forEach((c,n)=>{const col=COL[n%6];x.lineWidth=3;x.strokeStyle=col;x.strokeRect(c.x0*sx+1.5,c.y0*sy+1.5,(c.x1-c.x0)*sx-3,(c.y1-c.y0)*sy-3);
+   x.fillStyle=col;x.fillRect(c.x0*sx+4,c.y0*sy+4,14,17);x.fillStyle='#1b1d1f';x.font='700 14px Barlow,sans-serif';x.fillText(String.fromCharCode(65+n),c.x0*sx+7,c.y0*sy+17)})}})}
+
+for(const id of ['w','l','ep','px','es'])$(id).addEventListener('input',()=>{if(id==='w')wAuto=false;if(id==='l')lAuto=false;if(id==='es')esAuto=false;if(['ep','px','es'].includes(id))ls.set('pfs-nhla-'+id,$(id).value);render()});
+$('nx').addEventListener('click',()=>{for(const f of faces){f.img=null;f.box=null;f.defs=[];f.tool='box'}hist=[];aiEs='';aiRem='';est=[];wAuto=lAuto=esAuto=false;$('w').value='';$('l').value='';$('status').textContent='';$('cpmsg').textContent='';buildFaces();render();scrollTo({top:0,behavior:'smooth'})});
+$('cp').addEventListener('click',async()=>{if(!last)return;const {W,L,bg,show,pmp,px,es,nxt}=last;
+ const t=`Planche ${frac(W)} po × ${fr(L)} pi, ${$('ep').selectedOptions[0].text}, ${es}. Grade NHLA : ${bg.g}. ${fr(show.u)} unités claires sur ${show.need} requises (${show.g}), ${show.cuts.length} coupe(s). ${fr(pmp)} pmp${px>0?', valeur ≈ '+fr(pmp*px/1000)+' $':''}.${nxt?' Manque '+fr(nxt.need-nxt.u)+' unités pour '+nxt.g+'.':''}`;
+ try{await navigator.clipboard.writeText(t);$('cpmsg').textContent='Copié.'}catch(e){$('cpmsg').textContent=t}});
+let tests=[];try{tests=JSON.parse(ls.get('pfs-nhla-tests')||'[]')}catch(e){tests=[]}
+const tsave=()=>ls.set('pfs-nhla-tests',JSON.stringify(tests));
+function tdraw(){$('tlist').innerHTML=tests.map(t=>`<tr><td>${esc(t.no)}</td><td>${esc(t.es)}</td><td>${esc(t.dim)}</td><td>${esc(t.app)}</td><td>${esc(t.cl)}</td><td class="${t.app===t.cl?'yes':'no'}">${t.app===t.cl?'Oui':'Non'}</td></tr>`).join('');
+ const n=tests.length,ok=tests.filter(t=>t.app===t.cl).length;$('tscore').textContent=n?`${ok} sur ${n} pareils : ${Math.round(ok/n*100)} %`:''}
+$('tsave').addEventListener('click',()=>{const m=$('tmsg');if(!last){m.textContent='Classe d\'abord une planche.';return}if(!$('tcl').value){m.textContent='Choisis le grade du classeur.';return}
+ tests.push({no:$('tno').value||String(tests.length+1),es:last.es,dim:frac(last.W)+' po × '+fr(last.L)+' pi',app:last.bg.g,cl:$('tcl').value,d:new Date().toLocaleString('fr-CA')});tsave();tdraw();m.textContent='Test enregistré.';$('tcl').value='';$('tno').value=''});
+$('tcopy').addEventListener('click',async()=>{const t=['No\tEssence\tDimensions\tApplication\tClasseur\tPareil\tDate',...tests.map(t=>[t.no,t.es,t.dim,t.app,t.cl,t.app===t.cl?'Oui':'Non',t.d].join('\t'))].join('\n');
+ try{await navigator.clipboard.writeText(t);$('tmsg').textContent='Copié. Colle dans Excel.'}catch(e){$('tmsg').textContent='Copie impossible sur cet appareil.'}});
+$('tclear').addEventListener('click',()=>{if(!tests.length)return;if($('tclear').dataset.sure){tests=[];tsave();tdraw();$('tclear').textContent='Effacer les tests';delete $('tclear').dataset.sure;$('tmsg').textContent='Tests effacés.'}else{$('tclear').dataset.sure='1';$('tclear').textContent='Confirmer l\'effacement'}});
+tdraw();
+const ro=new ResizeObserver(()=>drawBoards());ro.observe($('res'));
+buildFaces();render();
+(async()=>{try{if(window.claude&&claude.use){const s=await claude.use('sample');if(s){sampleFn=s;$('setwrap').hidden=true;modeTxt()}}}catch(e){}})();
+}
+</script>
+</body>
+</html>

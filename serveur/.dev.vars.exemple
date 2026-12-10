@@ -1,0 +1,5 @@
+# Copier ce fichier en « .dev.vars » pour essayer le serveur sur l'ordinateur.
+# .dev.vars n'est JAMAIS envoyé sur GitHub (voir .gitignore).
+ANTHROPIC_API_KEY=mettre-la-cle-ici
+# Essai local seulement : laisse passer sans connexion Microsoft. Ne jamais mettre en production.
+AUTH_DESACTIVEE=1
