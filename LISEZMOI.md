@@ -89,12 +89,12 @@ Il faut : un compte **GitHub** pour PFS, un compte **Cloudflare** (le plan gratu
 1. Sur GitHub, crée un dépôt, par exemple `classeur-photo`.
    - Un dépôt **public** est gratuit avec GitHub Pages. Le code est alors visible, mais il ne contient **aucun secret**.
    - Un dépôt **privé** avec GitHub Pages demande un forfait GitHub payant.
-2. L'adresse de l'application sera : `https://COMPTE.github.io/classeur-photo/`
+2. L'adresse de l'application sera : `https://pfsadjointe-pfs.github.io/classeur-photo/`
 
 ### B. Microsoft 365
 
 Donne `docs/inscription-microsoft365.md` à l'administrateur, avec l'adresse de redirection :
-`https://COMPTE.github.io/classeur-photo/redirect.html`
+`https://pfsadjointe-pfs.github.io/classeur-photo/redirect.html`
 
 Il te renvoie deux numéros : **ID d'application (client)** et **ID de l'annuaire (locataire)**.
 
@@ -123,7 +123,7 @@ cd serveur
    npx wrangler r2 bucket create classeur-pfs-photos
    ```
 5. Remplir `wrangler.toml` :
-   - `ORIGINE_APP = "https://COMPTE.github.io"` (sans le `/classeur-photo`)
+   - `ORIGINE_APP = "https://pfsadjointe-pfs.github.io"` (sans le `/classeur-photo`)
    - `TENANT_ID` et `CLIENT_ID` : les deux numéros de Microsoft 365
    - `ADMINS` : les courriels qui peuvent changer les prix et les grades, séparés par des virgules, ou `"*"` pour tous les comptes PFS (choix actuel)
 6. Mettre la clé API (elle est demandée à l'écran, colle-la, elle n'est écrite dans aucun fichier) :
@@ -152,7 +152,7 @@ cd serveur
    git commit -m "Classeur photo NHLA"
    ```
    ```powershell
-   git remote add origin https://github.com/COMPTE/classeur-photo.git
+   git remote add origin https://github.com/pfsadjointe-PFS/classeur-photo.git
    ```
    ```powershell
    git push -u origin main
@@ -163,7 +163,7 @@ cd serveur
 
 ### E. Essayer pour vrai
 
-1. Ouvre `https://COMPTE.github.io/classeur-photo/` sur un téléphone.
+1. Ouvre `https://pfsadjointe-pfs.github.io/classeur-photo/` sur un téléphone.
 2. Connecte-toi avec ton compte PFS.
 3. Prends une planche connue, fais les photos, compare avec ton grade.
 4. Coupe le Wi-Fi et les données : l'étiquette « Hors ligne » apparaît, le mode manuel marche.
