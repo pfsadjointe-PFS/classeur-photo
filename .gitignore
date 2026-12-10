@@ -11,3 +11,5 @@ node_modules/
 .wrangler/
 # Script de travail privé (ne pas publier)
 Script Claude Code - Classeur photo NHLA.txt
+# Documents internes PFS (ne pas publier)
+docs/Classeur_photo_Feuille_de_route_industrielle.*
