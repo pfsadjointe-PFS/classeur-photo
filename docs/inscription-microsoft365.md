@@ -16,8 +16,7 @@ Les noms des menus peuvent varier un peu selon la langue et la version du portai
    - **Nom** : `Classeur photo PFS`
    - **Types de comptes pris en charge** : *Comptes dans cet annuaire d'organisation uniquement (PFS uniquement – locataire unique)*
    - **URI de redirection** : plateforme **Application monopage (SPA)**, adresse :
-     `https://ADRESSE-GITHUB-PAGES/redirect.html`
-     : `https://pfsadjointe-pfs.github.io/classeur-photo/redirect.html`
+     `https://pfsadjointe-pfs.github.io/classeur-photo/redirect.html`
 4. Clique sur **Inscrire**.
 
 ## 2. Noter les deux numéros
