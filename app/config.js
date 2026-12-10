@@ -7,8 +7,8 @@ export const CONFIG = {
   // Connexion Microsoft 365 (numéros de l'inscription dans Microsoft Entra ; publics, pas des secrets).
   // Vides = mode essai sans connexion (ordinateur seulement ; le serveur refuse alors l'IA).
   AUTH: {
-    CLIENT_ID: '',
-    TENANT_ID: '',
+    CLIENT_ID: '4ba81854-36a5-45d3-a55c-e4220d834b45',
+    TENANT_ID: 'f53e8ea6-ea62-460f-b0df-b8cbcb7b8cf7',
     DOMAINE: 'pfstarmand.com',
   },
   // Taille max (en pixels, côté le plus long) des photos gardées et envoyées.

@@ -10,8 +10,8 @@ LIMITE_JOUR = "200"
 # Adresse de l'application (GitHub Pages), à remplir au déploiement. Plusieurs : séparer par des virgules.
 ORIGINE_APP = "https://pfsadjointe-pfs.github.io,http://localhost:8080"
 # Microsoft 365 (inscription de l'application dans Entra) — numéros publics, pas des secrets.
-TENANT_ID = "A-REMPLIR"
-CLIENT_ID = "A-REMPLIR"
+TENANT_ID = "f53e8ea6-ea62-460f-b0df-b8cbcb7b8cf7"
+CLIENT_ID = "4ba81854-36a5-45d3-a55c-e4220d834b45"
 DOMAINE = "pfstarmand.com"
 # Qui peut changer les prix et les grades (page Réglages). Courriels séparés par des virgules,
 # ou "*" pour tous les comptes PFS connectés (choix actuel). Chaque changement est noté avec le nom.
