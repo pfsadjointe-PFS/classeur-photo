@@ -37,7 +37,7 @@ export async function identifier(request, env, jwks) {
   } catch { return null; }
 
   if (p.tid !== t) return null;
-  if (!String(p.scp || '').split(' ').includes('classeur')) return null;
+  if (!String(p.scp || '').toLowerCase().split(' ').includes('classeur')) return null;
   const courriel = String(p.preferred_username || p.upn || p.email || '').toLowerCase();
   const domaine = String(env.DOMAINE || 'pfstarmand.com').toLowerCase();
   if (!courriel.endsWith('@' + domaine) || courriel.includes('#ext#')) return null;
