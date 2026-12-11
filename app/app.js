@@ -135,7 +135,9 @@ async function askAI(f, k) {
     method: 'POST', headers: { 'content-type': 'application/json', ...(tk ? { authorization: 'Bearer ' + tk } : {}) },
     body: JSON.stringify({ image: jpeg64(f.img), largeur: f.img.width, hauteur: f.img.height, bout: bout.img && k === 0 ? jpeg64(bout.img) : null,
       // Essence choisie par le classeur (pas celle devinée par l'IA) : l'IA la prend comme vraie.
-      essence: !esAuto ? $('es').value : '' }),
+      essence: !esAuto ? $('es').value : '',
+      // Largeur mesurée au ruban par le classeur : sert d'échelle pour la longueur.
+      largeur_po: !wAuto ? num($('w').value) || 0 : 0 }),
   });
   if (!r.ok) {
     let m = ''; try { m = (await r.json()).erreur || ''; } catch (e) {}

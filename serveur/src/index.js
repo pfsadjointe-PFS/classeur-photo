@@ -73,6 +73,7 @@ export async function traiter(request, env, deps) {
   try { corps = await request.json(); } catch { return erreur('Demande illisible.', 400); }
   const { image, bout = null } = corps || {};
   const essence = typeof corps?.essence === 'string' ? corps.essence.slice(0, 40) : '';
+  const largeurPo = +corps?.largeur_po || 0;
   const largeur = Math.round(+corps?.largeur), hauteur = Math.round(+corps?.hauteur);
   const b64 = s => typeof s === 'string' && s.length > 100 && s.length <= TAILLE_MAX && /^[A-Za-z0-9+/=]+$/.test(s);
   if (!b64(image)) return erreur('Photo manquante ou trop grosse.', 400);
@@ -84,7 +85,7 @@ export async function traiter(request, env, deps) {
   if (!lim.ok) return erreur(`Limite de ${max} analyses par jour atteinte. Le mode manuel marche toujours.`, 429);
 
   try {
-    const r = await analyserPhoto(deps.creerClient(), { modele: env.MODELE || MODELE_DEFAUT, image, largeur, hauteur, bout, essence });
+    const r = await analyserPhoto(deps.creerClient(), { modele: env.MODELE || MODELE_DEFAUT, image, largeur, hauteur, bout, essence, largeurPo });
     return json({ ...r, restant: max - lim.n });
   } catch (e) {
     if (e instanceof ErreurAnalyse) return erreur(e.message, e.statut);

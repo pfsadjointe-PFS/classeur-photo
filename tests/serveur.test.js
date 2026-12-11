@@ -161,3 +161,14 @@ test('défaut sur le fond (hors de la planche) : ignoré', async () => {
   assert.equal(v.defauts.length, 2);
   assert.ok(v.defauts.every(d => d.type !== 'tache'));
 });
+
+test('largeur mesurée par le classeur : sert d\'échelle ; valeur absurde ignorée', async () => {
+  const c = fauxClient();
+  await traiter(post({ image: IMG, largeur: 1600, hauteur: 900, largeur_po: 7.5 }), ENV(), { creerClient: () => c });
+  const t1 = c.appels[0].messages[0].content.at(-1).text;
+  assert.match(t1, /mesuré la largeur au ruban : 7.5 po/);
+  assert.doesNotMatch(t1, /feuille de papier lettre/);
+  const c2 = fauxClient();
+  await traiter(post({ image: IMG, largeur: 1600, hauteur: 900, largeur_po: 999 }), ENV(), { creerClient: () => c2 });
+  assert.match(c2.appels[0].messages[0].content.at(-1).text, /trouve une référence d'échelle/);
+});
